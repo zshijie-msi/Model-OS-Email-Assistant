@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-density="comfortable">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Working UX prototype that combines email analysis with category review and labeling in ModelOS." />
+    <meta name="theme-color" content="#F6F6F4" />
+    <title>Analyze &amp; Organize — Model OS</title>
+    <link rel="icon" href="assets/logo-black.png" type="image/png" />
+    <link rel="stylesheet" href="styles/ds.css" />
+    <link rel="stylesheet" href="styles/organize.css" />
+    <script defer src="js/sample-mail.js"></script>
+    <script defer src="js/inbox-preferences.js"></script>
+    <script defer src="js/organize.js"></script>
+    <style>
+      @font-face { font-family: 'Hanken Grotesk'; src: url('../assets/fonts/hanken-grotesk.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
+      .detail-actions { margin-top: 20px; }
+      .overview-actions { gap: 10px; }
+      .organizer-embedded .email-sidebar, .organizer-embedded .email-topbar { display: none; }
+      .organizer-embedded .email-app { display: block; }
+      @media (min-width: 900px) {
+        .organizer-embedded .page-heading h1 { font-size: 34px; }
+        /* The iframe starts after the platform sidebar. Use the room the controls actually need. */
+        .organizer-embedded .list-tools-review {
+          grid-template-columns: minmax(220px, 1.6fr) repeat(3, minmax(160px, 1fr));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app email-app">
+      <aside class="sidebar email-sidebar" aria-label="ModelOS navigation">
+        <div class="brand-area">
+          <img src="assets/logo-black.png" alt="Model OS" class="brand-img" />
+          <span class="brand-product">Workspace</span>
+        </div>
+        <nav class="nav" aria-label="Main navigation">
+          <div class="nav-sect">Templates</div>
+          <div class="nav-item" data-on="1"><span class="nav-symbol" aria-hidden="true">✉</span><span>AI Email Assistant</span></div>
+          <div class="nested-nav">
+            <span>Storage</span><span>Connect</span>
+            <span class="nested-active">Analyze &amp; Organize</span>
+            <span>Draft</span><span>Personalize</span>
+          </div>
+          <div class="nav-sect">Build</div>
+          <div class="nav-item nav-muted"><span class="nav-symbol" aria-hidden="true">◫</span><span>My Bots</span></div>
+          <div class="nav-item nav-muted"><span class="nav-symbol" aria-hidden="true">▤</span><span>Knowledge base</span></div>
+          <div class="nav-item nav-muted"><span class="nav-symbol" aria-hidden="true">◈</span><span>Playground</span></div>
+          <div class="nav-item nav-muted"><span class="nav-symbol" aria-hidden="true">⇧</span><span>Deploy</span></div>
+          <div class="nav-sect">Improve</div>
+          <div class="nav-item nav-muted"><span class="nav-symbol" aria-hidden="true">▥</span><span>Training Data Studio</span></div>
+          <div class="nav-item nav-muted"><span class="nav-symbol" aria-hidden="true">≋</span><span>Fine-Tuning</span></div>
+        </nav>
+        <div class="nav-foot">
+          <span class="badge badge-neutral">UX working prototype</span>
+          <p class="nav-foot-note">Sample emails only. Your edits stay in this browser.</p>
+        </div>
+      </aside>
+      <div class="app-main">
+        <header class="topbar email-topbar">
+          <div class="topbar-trail">Templates <span>/</span> AI Email Assistant <span>/</span> <strong>Analyze &amp; Organize</strong></div>
+          <div class="topbar-right">
+            <span class="demo-dot" aria-hidden="true"></span><span class="demo-label">Demo data</span>
+            <a class="top-original" href="https://modelos-email-client-preview-zihe.notablebarracuda256.chatgpt.site" target="_blank" rel="noopener noreferrer">Original frontend</a>
+          </div>
+        </header>
+        <main id="main-content" class="page page-wide email-content" tabindex="-1"></main>
+      </div>
+    </div>
+    <div id="toast" class="toast" aria-live="polite" role="status"></div>
+    <div id="modal-root"></div>
+  </body>
+</html>
